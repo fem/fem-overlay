@@ -10,6 +10,7 @@ MY_PN="X-AIR-Edit"
 DESCRIPTION="Graphical editor for the X32 mixer"
 HOMEPAGE="https://www.behringer.com/"
 SRC_URI="X-AIR-Edit_LINUX_${PV}.tar.gz"
+S="${WORKDIR}"
 
 LICENSE="x32edit-EULA"
 SLOT="0"
@@ -25,8 +26,6 @@ RDEPEND="
 BDEPEND="
 	dev-util/patchelf
 "
-
-S="${WORKDIR}"
 
 DOCS=(
 	"X-AIR-Edit_Release_History.txt"

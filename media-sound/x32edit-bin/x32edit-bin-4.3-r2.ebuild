@@ -12,6 +12,7 @@ LIBCURL_SONAME_VER="4"
 DESCRIPTION="Graphical editor for the X32 mixer"
 HOMEPAGE="https://www.behringer.com/"
 SRC_URI="X32-Edit_LINUX_${PV}.tar.gz"
+S="${WORKDIR}"
 
 LICENSE="x32edit-EULA"
 SLOT="0"
@@ -27,8 +28,6 @@ RDEPEND="
 BDEPEND="
 	dev-util/patchelf
 "
-
-S="${WORKDIR}"
 
 DOCS=(
 	"X32-Edit-Releasenote-${PV}.pdf"

@@ -3,7 +3,6 @@
 
 EAPI=8
 
-GO_FEM_DEP_ARCHIVE_VER="2025-10-31"
 # Matches the version in internal/servers/hls/hlsjsdownloader/VERSION
 HLSJS_PV="1.6.13"
 inherit go-module-fem systemd

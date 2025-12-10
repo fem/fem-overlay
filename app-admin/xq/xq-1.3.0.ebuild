@@ -1,9 +1,8 @@
-# Copyright 2022-2024 Gentoo Authors
+# Copyright 2022-2025 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
-GO_FEM_DEP_ARCHIVE_VER=2024-12-27
 inherit go-module-fem
 
 DESCRIPTION="Command-line XML beautifier and content extractor"

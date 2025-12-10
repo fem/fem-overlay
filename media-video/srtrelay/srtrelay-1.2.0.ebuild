@@ -1,9 +1,8 @@
-# Copyright 2021-2023 Gentoo Authors
+# Copyright 2021-2025 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
-GO_FEM_DEP_ARCHIVE_VER=2023-12-12
 inherit go-module-fem
 
 DESCRIPTION="SRT relay server to distribute media streams to multiple clients"

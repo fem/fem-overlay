@@ -1,4 +1,4 @@
-# Copyright 2022 Gentoo Authors
+# Copyright 2022-2025 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 # @ECLASS: go-module-fem.eclass
@@ -28,7 +28,7 @@ esac
 inherit go-module
 
 # @ECLASS_VARIABLE: GO_FEM_DEP_ARCHIVE_VER
-# @REQUIRED
+# @DEPRECATED: Obsolete, value unused in eclass
 # @PRE_INHERIT
 # @DESCRIPTION:
 # This variable contains the dependency archive version being used by this
@@ -42,9 +42,8 @@ inherit go-module
 
 # @ECLASS_VARIABLE: GO_FEM_DEP_ARCHIVE_PV
 # @DESCRIPTION:
-# Full dep archive package version, generated from PV and
-# GO_FEM_DEP_ARCHIVE_VER.
-GO_FEM_DEP_ARCHIVE_PV="${PV}+${GO_FEM_DEP_ARCHIVE_VER}"
+# Full dep archive package version, defaults to PV
+GO_FEM_DEP_ARCHIVE_PV="${PV}"
 
 # @ECLASS_VARIABLE: GO_FEM_DEP_ARCHIVE_P
 # @DESCRIPTION:
@@ -63,13 +62,13 @@ GO_FEM_DEP_ARCHIVE_P="${PN}-deps-${GO_FEM_DEP_ARCHIVE_PV}"
 # @DESCRIPTION:
 # This variable contains the file name of the dependency archive to download.
 # The default follows the convention of `go-module.eclass`.
-: "${GO_FEM_VENDOR_ARCHIVE_NAME:=${P}-deps.tar.xz}"
+: "${GO_FEM_VENDOR_ARCHIVE_NAME:=${P}-deps.tar.bz2}"
 
 # @ECLASS_VARIABLE: GO_FEM_SRC_URI
 # @DESCRIPTION:
 # Additional distfiles required by this eclass.
 # Must be added to `SRC_URI` in the ebuild.
-GO_FEM_SRC_URI="${GO_FEM_VENDOR_BASEURI}/${PN}/${GO_FEM_DEP_ARCHIVE_PV//+/%2B}/${GO_FEM_VENDOR_ARCHIVE_NAME} -> ${GO_FEM_DEP_ARCHIVE_P}.tar.xz"
+GO_FEM_SRC_URI="${GO_FEM_VENDOR_BASEURI}/${PN}/${GO_FEM_DEP_ARCHIVE_PV//+/%2B}/${GO_FEM_VENDOR_ARCHIVE_NAME} -> ${GO_FEM_DEP_ARCHIVE_P}.tar.bz2"
 
 # @FUNCTION: go-module-fem_src_compile
 # @DESCRIPTION:

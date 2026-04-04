@@ -30,8 +30,9 @@
 ## app-misc/some-package
 #--- END OF EXAMPLES ---
 
-# Adrian Schollmeyer <adrian.schollmeyer@fem.tu-ilmenau.de> (03 Apr 2026)
+# Adrian Schollmeyer <adrian.schollmeyer@fem.tu-ilmenau.de> (04 Apr 2026)
 # Masked for testing
+=media-video/decklink-drivers-15.3.1
 =media-video/decklink-drivers-15.3
 
 # Adrian Schollmeyer <adrian.schollmeyer@fem.tu-ilmenau.de> (31 Oct 2025)

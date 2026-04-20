@@ -4,6 +4,7 @@
 EAPI=8
 
 INSTALLER_VER="$(ver_cut 1)"
+LIB_VER="$(ver_cut 1-3)"
 FILE_NAME="Install_NDI_SDK_v${INSTALLER_VER}_Linux.sh"
 
 DESCRIPTION="NewTek NDI SDK"
@@ -23,7 +24,7 @@ RDEPEND="net-dns/avahi[dbus]"
 RESTRICT="bindist mirror"
 QA_PREBUILT="
 	usr/bin/*
-	usr/*/libndi.so.${PV}
+	usr/*/libndi.so.${LIB_VER}
 "
 
 src_unpack() {
@@ -46,7 +47,7 @@ src_install() {
 	esac
 
 	local ndi_so
-	ndi_so="libndi.so.${PV}"
+	ndi_so="libndi.so.${LIB_VER}"
 	dolib.so "lib/${host}/${ndi_so}"
 	dosym "${ndi_so}" "usr/$(get_libdir)/libndi.so.$(ver_cut 1)"
 	dosym "libndi.so.$(ver_cut 1)" "usr/$(get_libdir)/libndi.so"

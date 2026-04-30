@@ -44,9 +44,6 @@ RDEPEND="
 BDEPEND="
 	debug? ( dev-util/pahole )
 "
-PDEPEND="
-	>=virtual/dist-kernel-${PV}
-"
 
 QA_FLAGS_IGNORED="
 	usr/src/linux-.*/scripts/gcc-plugins/.*.so

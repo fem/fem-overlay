@@ -203,7 +203,7 @@ COMMON_DEPEND="
 	codec2? ( media-libs/codec2:=[${MULTILIB_USEDEP}] )
 	dav1d? ( media-libs/dav1d:=[${MULTILIB_USEDEP}] )
 	decklink? (
-		media-video/decklink-drivers
+		media-video/decklink-drivers:=
 		<media-video/decklink-drivers-14.4
 	)
 	dvd? (

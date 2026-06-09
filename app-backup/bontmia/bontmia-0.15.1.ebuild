@@ -12,7 +12,7 @@ SLOT="0"
 KEYWORDS="amd64 x86"
 
 RDEPEND="net-misc/rsync
-	net-dns/bind-tools"
+	net-dns/bind"
 DEPEND="${RDEPEND}"
 
 src_install() {

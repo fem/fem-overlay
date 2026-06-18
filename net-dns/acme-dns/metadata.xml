@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>adrian.schollmeyer@fem.tu-ilmenau.de</email>
+		<name>Adrian 'nex' Schollmeyer</name>
+	</maintainer>
+	<longdescription lang="en">
+		This package provides a simplified DNS server
+		with a heavily limited configuration API
+		that is specifically designed for the needs of
+		DNS-based ACME challenges.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">acme-dns/acme-dns</remote-id>
+	</upstream>
+</pkgmetadata>

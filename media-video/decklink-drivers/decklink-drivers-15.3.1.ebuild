@@ -27,7 +27,7 @@ LICENSE="BlackmagicDesktopVideo"
 SLOT="0/${PV}"
 # Some files are precompiled binaries for amd64 only
 KEYWORDS="-* ~amd64"
-IUSE="autostart +headers X"
+IUSE="autostart +headers system-qt X"
 # xdg autostart is used, so it won't work on a machine without desktop
 REQUIRED_USE="autostart? ( X )"
 RESTRICT="fetch"
@@ -39,11 +39,13 @@ RDEPEND="
 	virtual/udev
 
 	X? (
-		dev-qt/qtcore:5
-		dev-qt/qtnetwork:5
-		dev-qt/qtgui:5
-		dev-qt/qtdbus:5
-		dev-qt/qtwidgets:5
+		system-qt? (
+			dev-qt/qtcore:5
+			dev-qt/qtnetwork:5
+			dev-qt/qtgui:5
+			dev-qt/qtdbus:5
+			dev-qt/qtwidgets:5
+		)
 	)
 "
 BDEPEND="
@@ -175,9 +177,13 @@ src_install() {
 	find "${ED}" \( \
 		-iname "libc++*.so*" -o \
 		-iname "libgcc*.so*" -o \
-		-iname "libqt*.so*" -o \
 		-iname "libusb*.so*" \
 		\) -delete || die "Failed to remove vendored libs"
+	if use system-qt; then
+		find "${ED}" \
+			-iname "libqt*.so*" \
+			-delete || die "Failed to remove vendored Qt"
+	fi
 }
 
 pkg_postinst() {
@@ -207,6 +213,12 @@ pkg_postinst() {
 	einfo ""
 	einfo " # grep VmallocUsed /proc/meminfo"
 	einfo ""
+
+	if use system-qt; then
+		ewarn "This package depends on Qt5 libraries for the desktp app."
+		ewarn "With the upcoming removal of Qt5 from ::gentoo, this will break."
+		ewarn "Rebuild the package with USE=-system-qt to enable vendored libraries."
+	fi
 }
 
 pkg_postrm() {

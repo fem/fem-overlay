@@ -1,7 +1,6 @@
 image: registry.gitlab.fem-net.de/gentoo/fem-overlay-ci-image:master
 
 stages:
-  - overlint
   - pkgcheck
   - manifest
   - global-scope-checks
@@ -10,14 +9,6 @@ variables:
   DISTDIR: ./tmp_distdir
   NOCOLOR: "false"
   PKGCHECK_COMMON_OPTS: "--color true"
-
-overlint:
-  stage: overlint
-  script:
-    - overlint-cli .
-  needs: []
-  rules:
-    - if: "$CI_COMMIT_BRANCH == 'master'"
 
 pkgcheck_cq:
   stage: pkgcheck

@@ -7,6 +7,5 @@
 	<use>
 		<flag name="headers">Install Decklink API headers.</flag>
 		<flag name="autostart">Add DesktopVideoHelper to autostart</flag>
-		<flag name="system-qt">Use system-provided Qt libraries</flag>
 	</use>
 </pkgmetadata>

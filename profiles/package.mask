@@ -30,14 +30,6 @@
 ## app-misc/some-package
 #--- END OF EXAMPLES ---
 
-# Adrian Schollmeyer <adrian.schollmeyer@fem.tu-ilmenau.de> (05 Jul 2026)
-# Unmaintained, pending version bumps, breaks CI due to missing dependencies
-# Removal after 2026-08-05
-# Issue: https://gitlab.fem-net.de/gentoo/fem-overlay/-/work_items/374
-media-sound/jamulus
-acct-user/jamulus
-acct-group/jamulus
-
 # Adrian Schollmeyer <adrian.schollmeyer@fem.tu-ilmenau.de> (19 Jun 2026)
 # Masked for testing
 =media-video/decklink-drivers-16.0.1

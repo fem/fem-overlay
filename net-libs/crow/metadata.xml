@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>adrian.schollmeyer@fem.tu-ilmenau.de</email>
+		<name>Adrian 'nex' Schollmeyer</name>
+	</maintainer>
+	<use>
+		<flag name="boost">Use <pkg>dev-libs/boost</pkg> instead of <pkg>dev-cpp/asio</pkg> for I/O</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">CrowCpp/Crow</remote-id>
+	</upstream>
+</pkgmetadata>

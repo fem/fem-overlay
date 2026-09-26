@@ -1,0 +1,14 @@
+[Unit]
+Description=LivePlay audio playout server
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/liveplay-server
+Restart=on-failure
+RestartSec=3
+
+[Install]
+Alias=liveplay.service
+WantedBy=default.target
+
+# vi: ft=systemd

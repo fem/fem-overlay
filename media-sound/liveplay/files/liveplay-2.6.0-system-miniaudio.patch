@@ -1,0 +1,65 @@
+From 82e632ade8784cb5152f2a39dc7923e424dce80c Mon Sep 17 00:00:00 2001
+Message-ID: <82e632ade8784cb5152f2a39dc7923e424dce80c.1795943713.git.git@nexadn.de>
+In-Reply-To: <cover.1795943713.git.git@nexadn.de>
+References: <cover.1795943713.git.git@nexadn.de>
+From: Adrian Schollmeyer <git@nexadn.de>
+Date: Thu, 24 Sep 2026 16:31:18 +0200
+Subject: [PATCH 1/2] server/build: use precompiled miniaudio
+
+Newer miniaudio versions provide precompiled miniaudio. Use PkgConfig to
+link to that instead of building a custom miniaudio translation unit.
+
+Patch-Name: system-miniaudio
+--- a/server/CMakeLists.txt
++++ b/server/CMakeLists.txt
+@@ -81,8 +81,6 @@ find_package(unofficial-taglib CONFIG QUIET)
+ if(NOT unofficial-taglib_FOUND)
+     find_package(TagLib CONFIG REQUIRED)
+ endif()
+-# vcpkg's miniaudio is header-only; the implementation TU is compiled below.
+-find_path(MINIAUDIO_INCLUDE_DIR miniaudio.h REQUIRED)
+ # miniz — used for .lpa (zip) packaging of project exports/imports.
+ find_package(miniz CONFIG REQUIRED)
+ # Event system (#84): MIDI out and the HTTP client. OSC needs only asio, which
+@@ -101,34 +99,11 @@ if(NOT unofficial-sodium_FOUND)
+     find_package(sodium CONFIG REQUIRED)
+ endif()
+ 
+-# ---------------------------------------------------------------------------
+-# miniaudio implementation translation unit
+-# Header-only libs need exactly one TU that defines MINIAUDIO_IMPLEMENTATION.
+-# ---------------------------------------------------------------------------
+-add_library(liveplay_miniaudio STATIC src/audio/miniaudio_impl.c)
+-target_include_directories(liveplay_miniaudio PUBLIC ${MINIAUDIO_INCLUDE_DIR})
+-# Suppress narrowing warnings inside the miniaudio header (third-party, not our code).
+-if(MSVC)
+-    target_compile_options(liveplay_miniaudio PRIVATE /wd4244)
+-endif()
++find_package(PkgConfig REQUIRED)
++pkg_check_modules(miniaudio REQUIRED IMPORTED_TARGET miniaudio)
+ 
+-if(APPLE)
+-    target_link_libraries(liveplay_miniaudio
+-        PUBLIC
+-            "-framework CoreAudio"
+-            "-framework AudioToolbox"
+-            "-framework AudioUnit"
+-            "-framework CoreFoundation"
+-    )
+-elseif(UNIX)
+-    find_package(ALSA)
+-    if(ALSA_FOUND)
+-        target_link_libraries(liveplay_miniaudio PUBLIC ALSA::ALSA)
+-    endif()
+-    target_link_libraries(liveplay_miniaudio PUBLIC ${CMAKE_DL_LIBS} Threads::Threads m)
+-elseif(WIN32)
+-    target_link_libraries(liveplay_miniaudio PUBLIC ole32 winmm)
+-endif()
++add_library(liveplay_miniaudio ALIAS PkgConfig::miniaudio)
++target_include_directories(PkgConfig::miniaudio INTERFACE ${miniaudio_INCLUDE_DIRS}/miniaudio)
+ 
+ # ---------------------------------------------------------------------------
+ # Server executable
+-- 
+2.56.0
+

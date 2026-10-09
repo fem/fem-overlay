@@ -1,0 +1,14 @@
+#!/sbin/openrc-run
+# Copyright 2026 Marcel Pennewiss <opensource@pennewiss.de>
+# Distributed under the terms of the GNU General Public License v2
+
+command="/usr/bin/check_mk_agent"
+command_background="yes"
+pidfile="/run/${RC_SVCNAME}.pid"
+
+export MK_RUN_SYNC_PARTS="${MK_RUN_SYNC_PARTS:-false}"
+export MK_LOOP_INTERVAL="${MK_LOOP_INTERVAL:-60}"
+
+depend() {
+	need net
+}

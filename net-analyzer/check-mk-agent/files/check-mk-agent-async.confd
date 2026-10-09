@@ -1,0 +1,2 @@
+# /etc/conf.d/check-mk-agent-async
+MK_LOOP_INTERVAL="60"

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gentoo@pennewiss.de</email>
+		<name>Marcel Pennewiss</name>
+	</maintainer>
+	<use>
+		<flag name="apache">Install apache_status plugin with configuration</flag>
+		<flag name="docker">Install docker plugin with configuration</flag>
+		<flag name="iptables">Install itpables plugin</flag>
+		<flag name="portage">Install portage plugin</flag>
+		<flag name="smart">Install smartmontools plugin</flag>
+	</use>
+</pkgmetadata>

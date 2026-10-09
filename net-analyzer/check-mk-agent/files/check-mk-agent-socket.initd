@@ -1,0 +1,8 @@
+#!/sbin/openrc-run
+# Copyright 2026 Marcel Pennewiss <opensource@pennewiss.de>
+# Distributed under the terms of the GNU General Public License v2
+
+command="/usr/bin/socat"
+command_args="UNIX-LISTEN:/run/check-mk-agent.socket,fork,mode=0240,user=cmk-agent,unlink-early EXEC:/usr/bin/check_mk_agent"
+command_background="yes"
+pidfile="/run/${RC_SVCNAME}.pid"

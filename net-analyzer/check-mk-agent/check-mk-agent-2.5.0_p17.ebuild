@@ -53,6 +53,7 @@ CRATES="
 	cesu8@1.1.0
 	cfg-if@1.0.3
 	cfg_aliases@0.2.1
+	chacha20@0.10.2
 	chrono@0.4.41
 	cipher@0.4.4
 	clap@4.5.45
@@ -70,6 +71,7 @@ CRATES="
 	core-graphics-types@0.1.3
 	core-graphics@0.23.2
 	cpufeatures@0.2.17
+	cpufeatures@0.3.1
 	crc32fast@1.5.0
 	crossbeam-deque@0.8.6
 	crossbeam-epoch@0.9.18
@@ -132,6 +134,7 @@ CRATES="
 	getrandom@0.1.16
 	getrandom@0.2.16
 	getrandom@0.3.3
+	getrandom@0.4.3
 	ghash@0.5.1
 	gimli@0.31.1
 	h2@0.4.12
@@ -278,21 +281,22 @@ CRATES="
 	proc-macro-crate@3.3.0
 	proc-macro2@1.0.101
 	quick-xml@0.38.3
-	quinn-proto@0.11.12
+	quinn-proto@0.11.18
 	quinn-udp@0.5.13
 	quinn@0.11.8
 	quote@1.0.40
 	r-efi@5.3.0
+	r-efi@6.0.0
+	rand@0.10.2
 	rand@0.7.3
 	rand@0.8.5
-	rand@0.9.2
 	rand_chacha@0.2.2
 	rand_chacha@0.3.1
-	rand_chacha@0.9.0
+	rand_core@0.10.1
 	rand_core@0.5.1
 	rand_core@0.6.4
-	rand_core@0.9.3
 	rand_hc@0.2.0
+	rand_pcg@0.10.2
 	raw-window-handle@0.6.2
 	rayon-core@1.13.0
 	rayon@1.11.0
@@ -318,7 +322,7 @@ CRATES="
 	rustls-native-certs@0.8.1
 	rustls-pemfile@2.2.0
 	rustls-pki-types@1.12.0
-	rustls-webpki@0.103.4
+	rustls-webpki@0.103.15
 	rustls@0.23.31
 	rustversion@1.0.22
 	ryu@1.0.20

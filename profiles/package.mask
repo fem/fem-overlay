@@ -30,6 +30,12 @@
 ## app-misc/some-package
 #--- END OF EXAMPLES ---
 
+# Adrian Schollmeyer <adrian.schollmeyer@fem.tu-ilmenau.de> (29 Nov 2026)
+# Unmaintained, missing dependencies for packaging.
+# Removal after 2027-01-29.
+# Issue: https://gitlab.fem-net.de/gentoo/fem-overlay/-/work_items/375
+media-tv/mumudvb
+
 # Adrian Schollmeyer <adrian.schollmeyer@fem.tu-ilmenau.de> (19 Jun 2026)
 # Masked for testing
 =media-video/decklink-drivers-16.0.1
